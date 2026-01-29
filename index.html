@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التعلم الإسلامية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #D4AF37;
+            --rich-gold: #CFB53B;
+            --dark-green: #1B4332;
+            --deep-teal: #2D6A4F;
+            --cream: #FFF8E7;
+            --dark-brown: #3E2723;
+            --soft-white: #FDFCF8;
+            --accent-burgundy: #7B2D26;
+            --light-beige: #F5E6D3;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(45, 106, 79, 0.08) 0%, transparent 40%),
+                linear-gradient(135deg, #FFF8E7 0%, #F5EFE0 50%, #EDE7D8 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Islamic Pattern Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(212, 175, 55, 0.02) 35px, rgba(212, 175, 55, 0.02) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(45, 106, 79, 0.02) 35px, rgba(45, 106, 79, 0.02) 70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header-ornament {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: radial-gradient(circle, var(--primary-gold) 0%, var(--rich-gold) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--soft-white);
+            box-shadow: 
+                0 10px 40px rgba(212, 175, 55, 0.3),
+                inset 0 2px 10px rgba(255, 255, 255, 0.3);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+            }
+        }
+
+        .header h1 {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--deep-teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .header-divider {
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            margin: 1.5rem auto;
+            position: relative;
+        }
+
+        .header-divider::before,
+        .header-divider::after {
+            content: '◆';
+            position: absolute;
+            color: var(--primary-gold);
+            font-size: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .header-divider::before {
+            right: -15px;
+        }
+
+        .header-divider::after {
+            left: -15px;
+        }
+
+        .header p {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.4rem;
+            color: var(--deep-teal);
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Book Selection Page */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .book-card {
+            background: var(--soft-white);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 
+                0 15px 50px rgba(27, 67, 50, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background-image: 
+                linear-gradient(var(--soft-white), var(--soft-white)),
+                linear-gradient(135deg, var(--primary-gold), var(--deep-teal));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .book-card:hover::before {
+            opacity: 1;
+        }
+
+        .book-card::after {
+            content: '✦';
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-gold);
+            opacity: 0.08;
+            transition: all 0.5s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 
+                0 25px 60px rgba(27, 67, 50, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .book-card:hover::after {
+            transform: rotate(90deg) scale(1.2);
+            opacity: 0.15;
+        }
+
+        .book-icon {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--rich-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .book-title-ar {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .book-title-fr {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.2rem;
+            color: var(--deep-teal);
+            margin-bottom: 1.5rem;
+            opacity: 0.85;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .book-description {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+            line-height: 2.2;
+            opacity: 0.8;
+        }
+
+        /* Reading Page */
+        .reading-page {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .reading-page.active {
+            display: block;
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, var(--deep-teal), var(--dark-green));
+            color: var(--soft-white);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(45, 106, 79, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .back-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(45, 106, 79, 0.4);
+        }
+
+        .book-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(253, 252, 248, 0.9));
+            border-radius: 30px;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--deep-teal), var(--primary-gold));
+        }
+
+        .book-header h2 {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--dark-green), var(--deep-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .book-header h3 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.4rem;
+            color: var(--deep-teal);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .lang-btn {
+            background: linear-gradient(135deg, var(--soft-white), #FEFDFB);
+            color: var(--deep-teal);
+            border: 2px solid var(--primary-gold);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .lang-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            border-color: var(--rich-gold);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--rich-gold) 100%);
+            color: var(--soft-white);
+            box-shadow: 
+                0 10px 35px rgba(212, 175, 55, 0.5),
+                inset 0 2px 10px rgba(255, 255, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* Verses */
+        .verses-container {
+            background: transparent;
+            border-radius: 20px;
+            padding: 2rem 1rem;
+        }
+
+        .play-all-container {
+            text-align: center;
+            margin-bottom: 3rem;
+            display: none;
+        }
+
+        .play-all-container.active {
+            display: block;
+        }
+
+        .play-all-btn {
+            background: linear-gradient(135deg, var(--primary-gold), var(--rich-gold));
+            color: var(--soft-white);
+            border: none;
+            padding: 1.5rem 4rem;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 
+                0 10px 35px rgba(212, 175, 55, 0.5),
+                inset 0 2px 10px rgba(255, 255, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .play-all-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 45px rgba(212, 175, 55, 0.6),
+                inset 0 2px 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .play-all-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .verse {
+            padding: 3rem;
+            margin-bottom: 2.5rem;
+            border-radius: 20px;
+            background: var(--soft-white);
+            border: 3px solid transparent;
+            background-image: 
+                linear-gradient(to bottom, var(--soft-white), #FEFDFB),
+                linear-gradient(135deg, var(--primary-gold), var(--deep-teal), var(--primary-gold));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            box-shadow: 
+                0 10px 35px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .verse::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            bottom: 15px;
+            left: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            pointer-events: none;
+            transition: border-color 0.4s ease;
+        }
+
+        .verse::after {
+            content: '✦';
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            font-size: 2rem;
+            color: var(--primary-gold);
+            opacity: 0.12;
+            transition: all 0.5s ease;
+        }
+
+        .verse:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 
+                0 20px 50px rgba(212, 175, 55, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .verse:hover::before {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .verse:hover::after {
+            transform: rotate(180deg) scale(1.3);
+            opacity: 0.2;
+        }
+
+        .verse.active {
+            background-image: 
+                linear-gradient(135deg, rgba(245, 230, 211, 0.6) 0%, rgba(237, 213, 184, 0.6) 100%),
+                linear-gradient(135deg, var(--accent-burgundy), var(--primary-gold), var(--accent-burgundy));
+            box-shadow: 
+                0 12px 40px rgba(123, 45, 38, 0.25),
+                inset 0 2px 15px rgba(255, 255, 255, 0.5);
+            transform: scale(1.01);
+        }
+
+        .verse.active .verse-text {
+            color: var(--dark-brown);
+        }
+
+        .verse.active::after {
+            color: var(--accent-burgundy);
+            opacity: 0.15;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .verse-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--rich-gold));
+            color: var(--soft-white);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-left: 1.5rem;
+            box-shadow: 
+                0 6px 20px rgba(212, 175, 55, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3);
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .verse-text {
+            font-family: 'Scheherazade New', serif;
+            font-size: 2rem;
+            line-height: 2.8;
+            color: var(--dark-brown);
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .verse-text.lang-fr,
+        .verse-text.lang-en {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.3rem;
+            line-height: 2.3;
+            text-align: left;
+            direction: ltr;
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, var(--dark-green) 0%, var(--deep-teal) 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .audio-controls::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .audio-controls.active {
+            display: block;
+        }
+
+        .controls-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .current-verse-display {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.1rem;
+            color: var(--soft-white);
+            flex: 1;
+            min-width: 250px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            color: var(--soft-white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: var(--primary-gold);
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .control-btn.play-pause {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--rich-gold));
+            border-color: var(--primary-gold);
+            box-shadow: 
+                0 8px 25px rgba(212, 175, 55, 0.5),
+                inset 0 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .control-btn.play-pause:hover {
+            transform: scale(1.2);
+            box-shadow: 
+                0 10px 35px rgba(212, 175, 55, 0.6),
+                inset 0 2px 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        .control-btn:disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-gold), var(--rich-gold));
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.5rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+
+            .header-ornament {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .verse {
+                padding: 2rem;
+            }
+
+            .verse-text {
+                font-size: 1.6rem;
+                line-height: 2.5;
+            }
+
+            .verse-text.lang-fr,
+            .verse-text.lang-en {
+                font-size: 1.1rem;
+            }
+
+            .controls-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .current-verse-display {
+                text-align: center;
+                font-size: 1.2rem;
+            }
+
+            .language-switcher {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .lang-btn {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+
+            .book-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Book Selection Page -->
+        <div id="bookSelection" class="selection-page">
+            <div class="header">
+                <div class="header-ornament">🌙</div>
+                <h1>كُتُبُ العِلْمِ لِلشَّيْخِ أَحْمَدِ بَمْبَ</h1>
+                <div class="header-divider"></div>
+                <p>اختر كتابك لبدء رحلة التعلم</p>
+            </div>
+
+            <div class="books-grid">
+                <div class="book-card" onclick="selectBook('kunkatima')">
+                    <div class="book-icon">🌙</div>
+                    <h2 class="book-title-ar">كُن كَاتِمًا</h2>
+                    <h3 class="book-title-fr">Kun Katima</h3>
+                    <p class="book-description">نصائح ذهبية للطالب في طريق العلم والمعرفة</p>
+                </div>
+
+                <div class="book-card" onclick="selectBook('tawazudu')">
+                    <div class="book-icon">🌙</div>
+                    <h2 class="book-title-ar">تزود الصغار</h2>
+                    <h3 class="book-title-fr">Tawazudu-Shikhar</h3>
+                    <p class="book-description">زاد المتعلمين الصغار في بداية مشوارهم العلمي</p>
+                </div>
+
+                <div class="book-card" onclick="selectBook('aldiawhar')">
+                    <div class="book-icon">🌙</div>
+                    <h2 class="book-title-ar">الْجَوْهَرُ النَّفِيس</h2>
+                    <h3 class="book-title-fr">Al Diawharun Nafis</h3>
+                    <p class="book-description">الدرر النفيسة في العلوم الشرعية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reading Page for Kun Katima -->
+        <div id="kunKatimaPage" class="reading-page">
+            <button class="back-button" onclick="goBack()">
+                <span style="position: relative; z-index: 1;">← العودة للكتب</span>
+            </button>
+            
+            <div class="book-header">
+                <h2>كُن كَاتِمًا</h2>
+                <h3>Kun Katima</h3>
+            </div>
+
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="switchLanguage('ar')" id="langAr">
+                    العربية
+                </button>
+                <button class="lang-btn" onclick="switchLanguage('fr')" id="langFr">
+                    Français
+                </button>
+                <button class="lang-btn" onclick="switchLanguage('en')" id="langEn">
+                    English
+                </button>
+            </div>
+
+            <div class="verses-container" id="versesContainer">
+                <div class="play-all-container" id="playAllContainer">
+                    <button class="play-all-btn" onclick="playFullAudio()">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <span id="playAllText">Écouter la lecture complète</span>
+                    </button>
+                </div>
+                <!-- Verses will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Controls -->
+    <div id="audioControls" class="audio-controls">
+        <div class="controls-content">
+            <div class="current-verse-display" id="currentVerseDisplay">
+                انقر على أي بيت للاستماع
+            </div>
+
+            <div class="control-buttons">
+                <button class="control-btn" onclick="previousVerse()" title="البيت السابق" id="prevBtn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+
+                <button class="control-btn play-pause" onclick="togglePlayPause()" id="playPauseBtn">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" id="playIcon">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" id="pauseIcon" style="display: none;">
+                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                </button>
+
+                <button class="control-btn" onclick="nextVerse()" title="البيت التالي" id="nextBtn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+                <button class="control-btn" onclick="repeatVerse()" title="إعادة">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M1 4v6h6M23 20v-6h-6"/>
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" onclick="seekAudio(event)">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Book data with verses and their audio file paths
+        const verses = {
+            ar: [
+                {
+                    text: "كُن كَاتِمًا لِّلضُّرِّ وَالْبُوسَىٰ تَنَلْ قَصْدًا وَتَعْلُ الْجِيلَ يَا مُتَعَلِّمُ",
+                    audio: "audio/ar/verse1.mp3"
+                },
+                {
+                    text: "لَا تُكْثِرِ الشَّكْوَىٰ فَكُن مُتَجَلِّدًا حَتَّىٰ تَظُنَّ النَّاسُ أَنَّكَ مُنْعَمُ",
+                    audio: "audio/ar/verse2.mp3"
+                },
+                {
+                    text: "فَالْعِلْمُ لَا يُعْطَىٰ لِمَنْ يَّخْشَىٰ طَوًى بَلْ رَبُّنَا عَبْدًا صَبُورًا يُلْهِمُ",
+                    audio: "audio/ar/verse3.mp3"
+                },
+                {
+                    text: "دَاوِمْ عَلَىٰ دَرْسِ الْعُلُومِ مُطَالِعًا يَاوَيْحَ طِمْسٍ لِّلطّوَىٰ يَتَجَمْجَمُ",
+                    audio: "audio/ar/verse4.mp3"
+                },
+                {
+                    text: "لاَتَشْتَغِلْ بِالرِّزْقِ إِذْ رَبُّ الْوَرَىٰ مُتَكَفِّلٌ رِّزْقَ الَّذِىٖ يَتَعَلَّمُ",
+                    audio: "audio/ar/verse5.mp3"
+                },
+                {
+                    text: "وَخْشَ الْإِ لَٰهَ لِدِينِهِٖ مُتَحَا فِظًا اِذْ لاَ يَنَالُ الْعِلْمَ عَا صٍ مُّجْرِمُ",
+                    audio: "audio/ar/verse6.mp3"
+                },
+                {
+                    text: "نَآءِالْكَوَاعِبَ وَالْغَوَانِىَ وَعْتَزِلْ إِن تَدْنُ مِنْهَا مِن رَّدًى لَّا تَسْلَمُ",
+                    audio: "audio/ar/verse7.mp3"
+                },
+                {
+                    text: "لاَ تَشْتَرِالدُّ نْيَا بِأُخْرَىٰ يَا فَتَىٰ مَن بَاعَ نُوراً بِالدُّ جَىٰ فَسَيَندَمُ",
+                    audio: "audio/ar/verse8.mp3"
+                }
+            ],
+            fr: {
+                audio: "audio/fr/kunkatima_fr.mp3",
+                verses: [
+                    "Efforce-toi toujours de rester discret lorsque tu es en quête de savoir. Ainsi, tu t'épargneras des épreuves et des souffrances. Fais preuve de détermination et tu dépasseras ta génération.",
+                    "Ne te plains pas sans cesse des difficultés qui t'accablent. Sois courageux et agis de manière à ce que les gens pensent que tu ne manques de rien.",
+                    "Car le savoir n'est jamais accordé à celui qui craint la faim. Sache que Dieu élève Son serviteur qui fait preuve de patience.",
+                    "Toi qui cherches à acquérir le savoir, révise à chaque instant, en tout temps. J'ai pitié de celui qui…",
+                    "Toi qui recherches le savoir, ne poursuis pas la richesse en même temps. Car le Créateur pourvoit aux besoins de celui qui est engagé dans la quête du savoir.",
+                    "Crains Dieu et suis Sa religion, l'islam. Car celui qui désobéit à Dieu et celui qui nuit aux autres n'atteindra jamais le savoir.",
+                    "Éloigne-toi des jeunes femmes en âge de se marier ainsi que de celles qui sont déjà mariées. Les fréquenter mène au mépris, à la désobéissance et à la perdition.",
+                    "Ne sacrifie pas l'Au-delà pour ce bas monde, ô fils d'Adam. Il est clair que celui qui échange la lumière contre les ténèbres le regrettera."
+                ]
+            },
+            en: {
+                audio: "audio/en/kunkatima_en.mp3",
+                verses: [
+                    "Always try to remain discreet while you are in search of knowledge. In this way, you will spare yourself trials and suffering. Have determination, and you will surpass your generation.",
+                    "Do not constantly complain about the hardships that burden you. Be courageous and act in such a way that people believe you lack nothing.",
+                    "For knowledge is never granted to one who fears hunger. Know that God elevates His servant who shows patience.",
+                    "You who seek to acquire knowledge, revise at every moment, at all times. I pity the one who…",
+                    "You who seek knowledge, do not seek wealth at the same time. For the Creator provides for the needs of the one who is in pursuit of knowledge.",
+                    "Fear God and follow His religion, which is Islam. For whoever disobeys God and whoever harms others will never attain knowledge.",
+                    "Keep away from young women of marriageable age and those who are already married. Approaching them leads to contempt, disobedience, and ruin.",
+                    "Do not sacrifice the Hereafter for this world, O son of Adam. It is clear that whoever exchanges light for darkness will regret it."
+                ]
+            }
+        };
+
+        let currentLanguage = 'ar';
+        let currentVerseIndex = -1;
+        let isPlaying = false;
+        let audioElement = new Audio();
+        let isDragging = false;
+
+        // Audio event listeners
+        audioElement.addEventListener('loadedmetadata', () => {
+            document.getElementById('duration').textContent = formatTime(audioElement.duration);
+        });
+
+        audioElement.addEventListener('timeupdate', () => {
+            if (!isDragging) {
+                const progress = (audioElement.currentTime / audioElement.duration) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+                document.getElementById('currentTime').textContent = formatTime(audioElement.currentTime);
+            }
+        });
+
+        audioElement.addEventListener('ended', () => {
+            isPlaying = false;
+            updatePlayPauseButton();
+            
+            if (currentLanguage === 'ar' && currentVerseIndex < verses.ar.length - 1) {
+                setTimeout(() => nextVerse(), 500);
+            }
+        });
+
+        audioElement.addEventListener('play', () => {
+            isPlaying = true;
+            updatePlayPauseButton();
+        });
+
+        audioElement.addEventListener('pause', () => {
+            isPlaying = false;
+            updatePlayPauseButton();
+        });
+
+        // Initialize verses
+        function initializeVerses() {
+            const container = document.getElementById('versesContainer');
+            const playAllContainer = document.getElementById('playAllContainer');
+            const playAllText = document.getElementById('playAllText');
+            
+            // Clear previous verses but keep the play button
+            const versesDiv = container.querySelector('.verses-list');
+            if (versesDiv) {
+                versesDiv.remove();
+            }
+            
+            // Show/hide play button based on language
+            if (currentLanguage === 'ar') {
+                playAllContainer.classList.remove('active');
+            } else {
+                playAllContainer.classList.add('active');
+                playAllText.textContent = currentLanguage === 'fr' 
+                    ? 'Écouter la lecture complète' 
+                    : 'Listen to full reading';
+            }
+            
+            const versesListDiv = document.createElement('div');
+            versesListDiv.className = 'verses-list';
+            
+            const currentVerses = currentLanguage === 'ar' ? verses.ar : verses[currentLanguage].verses;
+            const textClass = currentLanguage === 'ar' ? '' : `lang-${currentLanguage}`;
+            
+            currentVerses.forEach((verse, index) => {
+                const verseElement = document.createElement('div');
+                verseElement.className = 'verse';
+                
+                const verseText = currentLanguage === 'ar' ? verse.text : verse;
+                
+                verseElement.innerHTML = `
+                    <span class="verse-number">${index + 1}</span>
+                    <div class="verse-text ${textClass}">${verseText}</div>
+                `;
+                
+                // Only make verses clickable for Arabic
+                if (currentLanguage === 'ar') {
+                    verseElement.onclick = () => playVerse(index);
+                    verseElement.style.cursor = 'pointer';
+                } else {
+                    verseElement.style.cursor = 'default';
+                }
+                
+                versesListDiv.appendChild(verseElement);
+            });
+            
+            container.appendChild(versesListDiv);
+            updateNavigationButtons();
+        }
+
+        // Switch language
+        function switchLanguage(lang) {
+            stopAudio();
+            currentLanguage = lang;
+            currentVerseIndex = -1;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('lang' + lang.charAt(0).toUpperCase() + lang.slice(1)).classList.add('active');
+            
+            initializeVerses();
+            document.getElementById('audioControls').classList.remove('active');
+        }
+
+        // Select book
+        function selectBook(bookId) {
+            if (bookId === 'kunkatima') {
+                document.getElementById('bookSelection').style.display = 'none';
+                document.getElementById('kunKatimaPage').classList.add('active');
+                initializeVerses();
+            }
+        }
+
+        // Go back
+        function goBack() {
+            document.getElementById('kunKatimaPage').classList.remove('active');
+            document.getElementById('bookSelection').style.display = 'block';
+            document.getElementById('audioControls').classList.remove('active');
+            stopAudio();
+        }
+
+        // Play verse
+        function playVerse(index) {
+            currentVerseIndex = index;
+            updateActiveVerse();
+            document.getElementById('audioControls').classList.add('active');
+            
+            const currentVerse = verses.ar[index];
+            document.getElementById('currentVerseDisplay').textContent = currentVerse.text;
+            
+            audioElement.src = currentVerse.audio;
+            audioElement.load();
+            audioElement.play().catch(error => {
+                console.error('Error playing audio:', error);
+                alert('تعذر تشغيل الملف الصوتي. تأكد من وجود الملف: ' + currentVerse.audio);
+            });
+        }
+
+        // Play full audio
+        function playFullAudio() {
+            currentVerseIndex = 0;
+            updateActiveVerse();
+            document.getElementById('audioControls').classList.add('active');
+            
+            const langName = currentLanguage === 'fr' ? 'Français' : 'English';
+            document.getElementById('currentVerseDisplay').textContent = `${langName} - Lecture complète`;
+            
+            audioElement.src = verses[currentLanguage].audio;
+            audioElement.load();
+            audioElement.play().catch(error => {
+                console.error('Error playing audio:', error);
+                alert('تعذر تشغيل الملف الصوتي. تأكد من وجود الملف: ' + verses[currentLanguage].audio);
+            });
+        }
+
+        // Update active verse
+        function updateActiveVerse() {
+            document.querySelectorAll('.verse').forEach((verse, index) => {
+                if (index === currentVerseIndex) {
+                    verse.classList.add('active');
+                    verse.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    verse.classList.remove('active');
+                }
+            });
+        }
+
+        // Update navigation buttons
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (currentLanguage !== 'ar') {
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+                nextBtn.disabled = false;
+            }
+        }
+
+        // Stop audio
+        function stopAudio() {
+            audioElement.pause();
+            audioElement.currentTime = 0;
+            isPlaying = false;
+            updatePlayPauseButton();
+        }
+
+        // Toggle play/pause
+        function togglePlayPause() {
+            if (currentVerseIndex === -1) {
+                if (currentLanguage === 'ar') {
+                    playVerse(0);
+                } else {
+                    playFullAudio();
+                }
+                return;
+            }
+
+            if (isPlaying) {
+                audioElement.pause();
+            } else {
+                audioElement.play().catch(error => {
+                    console.error('Error playing audio:', error);
+                });
+            }
+        }
+
+        // Update play/pause button
+        function updatePlayPauseButton() {
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            
+            if (isPlaying) {
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+            } else {
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            }
+        }
+
+        // Previous verse
+        function previousVerse() {
+            if (currentLanguage === 'ar' && currentVerseIndex > 0) {
+                playVerse(currentVerseIndex - 1);
+            }
+        }
+
+        // Next verse
+        function nextVerse() {
+            if (currentLanguage === 'ar' && currentVerseIndex < verses.ar.length - 1) {
+                playVerse(currentVerseIndex + 1);
+            }
+        }
+
+        // Repeat verse
+        function repeatVerse() {
+            if (currentVerseIndex !== -1) {
+                audioElement.currentTime = 0;
+                audioElement.play().catch(error => {
+                    console.error('Error playing audio:', error);
+                });
+            }
+        }
+
+        // Seek audio
+        function seekAudio(event) {
+            if (currentVerseIndex === -1 || !audioElement.duration) return;
+            
+            const progressBar = event.currentTarget;
+            const rect = progressBar.getBoundingClientRect();
+            const percent = (event.clientX - rect.left) / rect.width;
+            const newTime = percent * audioElement.duration;
+            
+            audioElement.currentTime = newTime;
+            document.getElementById('progressFill').style.width = (percent * 100) + '%';
+        }
+
+        // Progress bar dragging
+        const progressBar = document.querySelector('.progress-bar');
+        progressBar.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            seekAudio(e);
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                seekAudio(e);
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Format time
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+    </script>
+</body>
+</html>
